@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class PriorityInput(BaseModel):
@@ -24,3 +24,9 @@ class PriorityResult(BaseModel):
 
     priority: Priority
     confidence: float = Field(ge=0, le=1)
+
+    @model_validator(mode="after")
+    def check_review_confidence(self):
+        if self.priority == "review" and self.confidence >= 0.5:
+            raise ValueError("review confidence must be below 0.5")
+        return self

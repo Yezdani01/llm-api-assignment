@@ -71,7 +71,9 @@ async def classify(text: str, settings: Settings) -> PriorityResult:
     rejected = []
     async with make_client(settings) as client:
         for attempt in range(2):
-            raw = await complete(client, settings, messages)
+            raw = await complete(
+                client, settings, messages, prompt_version=PROMPT_VERSION, repair_count=attempt
+            )
             try:
                 return parse_output(raw)
             except ValidationError as exc:
