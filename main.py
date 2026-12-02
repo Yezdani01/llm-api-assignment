@@ -6,6 +6,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, StrictBool, StringConstraints
 from typing_extensions import TypedDict
 
+from src.routes.prioritize import router as priority_router
+
 app = FastAPI(
     title="Task API",
     version="1.0",
@@ -36,6 +38,9 @@ class TaskUpdate(TypedDict, total=False):
     done: StrictBool
 
 
+app.include_router(priority_router)
+
+
 @app.exception_handler(RequestValidationError)
 async def invalid_request(request: Request, exc: RequestValidationError):
     error = exc.errors()[0]
@@ -57,7 +62,7 @@ def find_task(task_id: int):
 
 @app.get("/", description="Show the API name, version, and task collection.")
 async def root():
-    return {"name": "Task API", "version": "1.0", "endpoints": ["/tasks"]}
+    return {"name": "Task API", "version": "1.0", "endpoints": ["/tasks", "/prioritize"]}
 
 
 @app.get("/health", description="Check that the server is running.")
