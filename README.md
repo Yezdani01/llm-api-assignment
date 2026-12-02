@@ -96,6 +96,3 @@ The SDK's automatic retries are disabled. Each provider attempt has a 30-second 
 
 Pydantic validates the parsed JSON. An invalid model answer gets one repair request. If that answer also fails validation, the API returns HTTP 422 and writes the two attempts to the local, Git-ignored `logs/quarantine.jsonl`. The file includes task text and raw provider output so the failure can be inspected locally. Regular usage logs contain timing, token counts, model, prompt version, status, and repair count.
 
-## Authorship
-
-Codex wrote the implementation, prompt, and evaluation fixtures and ran the checks. The Git commits record the implementation stages.
