@@ -22,4 +22,4 @@ async def complete(client, settings, messages):
         max_completion_tokens=512,
         response_format={"type": "json_object"},
     )
-    return response.choices[0].message.content if response.choices else ""
+    return (response.choices[0].message.content or "") if response.choices else ""
